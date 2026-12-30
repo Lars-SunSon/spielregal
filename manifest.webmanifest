@@ -5,9 +5,13 @@
  "id": "./",
  "start_url": "./",
  "scope": "./",
- "display": "standalone",
- "background_color": "#1f4a4a",
- "theme_color": "#1f4a4a",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "background_color": "#0e2a2b",
+ "theme_color": "#0e2a2b",
  "icons": [
   {
    "src": "symbol-192.png",
