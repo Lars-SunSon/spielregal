@@ -95,7 +95,7 @@ const lesen = async (k, d) => new Response(new Blob([await klar(k, d)]).stream()
 /* liste.bin: 16 Byte Salz, 4 Byte Rundenzahl, dann gleich große Blöcke. Jedes Kennwort öffnet höchstens einen davon. */
 const BLOCK = 8192;
 const schluessel = async (wort, d) => {
-  const roh = await crypto.subtle.importKey('raw', new TextEncoder().encode(wort.toLowerCase().replace(/[^a-z]/g, '')), 'PBKDF2', false, ['deriveKey']);
+  const roh = await crypto.subtle.importKey('raw', new TextEncoder().encode(wort.normalize('NFKC').toLowerCase().replace(/[\s\-–—]/g, '')), 'PBKDF2', false, ['deriveKey']);
   return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: d.subarray(0, 16), iterations: new DataView(d.buffer).getUint32(16) }, roh, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
 };
 const verzeichnis = async (k, d) => {
